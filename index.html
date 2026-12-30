@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTeX 公式编辑器</title>
+<link rel="stylesheet" href="app.css">
+<script>
+window.MathJax = {
+  loader: { load: [] },
+  tex: {
+    packages: { '[-]': ['autoload', 'require'] },
+    macros: { lcm: '\\operatorname{lcm}' },
+    formatError: function (jax, err) { throw err; }
+  },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false },
+  startup: { typeset: false }
+};
+</script>
+<script src="vendor/tex-svg.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">∑</span>
+    <div>
+      <h1>LaTeX 公式编辑器</h1>
+      <p>手选模板或直接输入，实时渲染</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="btn-example" class="btn ghost">示例</button>
+    <button type="button" id="btn-clear" class="btn ghost">清空</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel templates" aria-label="模板与符号">
+    <div class="panel-head">
+      <h2>模板与符号</h2>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="搜符号：积分 / alpha / frac" autocomplete="off">
+      </div>
+    </div>
+    <nav id="tabs" class="tabs" aria-label="模板分类"></nav>
+    <div id="grid" class="grid" role="listbox" aria-label="模板列表"></div>
+    <p class="panel-tip">点击插入到光标处；先选中一段公式再点结构模板，会把选中内容包进去。</p>
+  </section>
+
+  <section class="work">
+    <div class="panel editor-panel">
+      <div class="panel-head row">
+        <h2>输入</h2>
+        <span class="hint">输入 <code>\</code> 触发补全 · <code>Tab</code> 跳占位符</span>
+      </div>
+      <div class="editor-wrap">
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"
+          placeholder="直接输入 LaTeX，例如 \frac{a}{b}，不用写 $$"></textarea>
+        <div id="completion" class="completion" hidden role="listbox" aria-label="自动补全"></div>
+      </div>
+      <div class="editor-foot">
+        <label class="check"><input type="checkbox" id="opt-autopair" checked> 括号自动配对</label>
+        <span id="char-count" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="panel preview-panel">
+      <div class="panel-head row">
+        <h2>预览</h2>
+        <div class="preview-tools">
+          <div class="segmented" role="group" aria-label="渲染模式">
+            <button type="button" id="mode-display" class="seg active">行间</button>
+            <button type="button" id="mode-inline" class="seg">行内</button>
+          </div>
+          <div class="zoom" role="group" aria-label="预览缩放">
+            <button type="button" id="zoom-out" class="btn small" aria-label="缩小">−</button>
+            <span id="zoom-label">100%</span>
+            <button type="button" id="zoom-in" class="btn small" aria-label="放大">＋</button>
+          </div>
+        </div>
+      </div>
+      <div id="preview" class="preview" aria-live="polite"></div>
+      <p id="error" class="error" hidden></p>
+      <div class="copy-row">
+        <button type="button" class="btn" data-copy="inline">复制行内 $...$</button>
+        <button type="button" class="btn primary" data-copy="display">复制行间 $$...$$</button>
+        <button type="button" class="btn" data-copy="raw">复制源码</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
