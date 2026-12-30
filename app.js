@@ -360,7 +360,10 @@
     closeCompletion();
     if (kind === 'env') {
       if (envKind === 'begin') {
-        var text = c.env + '}\n$1\n\\end{' + c.env + '}$0';
+        /* array 必须带列格式参数，否则第一个字符会被当成参数吃掉 */
+        var text = c.env === 'array'
+          ? c.env + '}{cc}\n$1\n\\end{' + c.env + '}$0'
+          : c.env + '}\n$1\n\\end{' + c.env + '}$0';
         var parsed = parseSnippet({ insert: text, wrap: 'none' }, '', '');
         replaceRange(start, end, parsed.text);
         state.placeholders = parsed.placeholders.map(function (p) {

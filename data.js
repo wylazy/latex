@@ -24,7 +24,7 @@ window.LATEX_DATA = (function () {
     return add({ id: id, cat: cat, name: name, cmd: m ? m[1] : '', glyph: glyph,
       insert: insert, tex: tex, keywords: kw || '', wrap: wrap || 'first', weight: weight || 0 });
   }
-  /* 完整公式 */
+  /* 数学公式 */
   function formula(id, name, insert, glyph, kw, cat) {
     return add({ id: id, cat: cat || 'formula', name: name, cmd: '', glyph: glyph,
       insert: insert, tex: insert, keywords: kw || '', wrap: 'replace', weight: 0 });
@@ -281,7 +281,7 @@ window.LATEX_DATA = (function () {
   struct('font', 'thinspace', '窄空格', '\\,$0', 'a \\, b', '␣', 'kongge thin space', 'none', 45);
   struct('font', 'negspace', '负空格', '\\!$0', 'a \\! b', '⌫', 'kongge negative space', 'none', 20);
 
-  /* ---------- 完整公式 ---------- */
+  /* ---------- 数学公式 ---------- */
   formula('f-quadratic', '求根公式', 'x = \\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}', '求根', 'qiugen quadratic formula');
   formula('f-euler-id', '欧拉恒等式', 'e^{i\\pi} + 1 = 0', '欧拉', 'oula euler identity');
   formula('f-euler', '欧拉公式', 'e^{ix} = \\cos x + i\\sin x', '欧拉公式', 'oula euler formula');
@@ -298,7 +298,34 @@ window.LATEX_DATA = (function () {
   formula('f-trig-id', '三角恒等式', '\\sin^{2}\\theta + \\cos^{2}\\theta = 1', '三角恒等', 'sanjiao trig identity');
   formula('f-coslaw', '余弦定理', 'c^{2} = a^{2} + b^{2} - 2ab\\cos C', '余弦定理', 'yuxian law of cosines');
   formula('f-gauss-int', '高斯积分', '\\int_{-\\infty}^{\\infty} e^{-x^{2}} \\,\\mathrm{d}x = \\sqrt{\\pi}', '高斯积分', 'gaosi gaussian integral');
-  formula('f-emc2', '质能方程', 'E = mc^{2}', '质能', 'zhineng einstein energy');
+  formula('f-sinlaw', '正弦定理', '\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R', '正弦定理', 'zhengxian law of sines');
+  formula('f-tri-area', '三角形面积', 'S = \\frac{1}{2}ab\\sin C', '三角形面积', 'sanjiaoxing mianji triangle area');
+  formula('f-heron', '海伦公式', 'S = \\sqrt{p(p-a)(p-b)(p-c)}, \\quad p = \\frac{a+b+c}{2}', '海伦', 'hailun heron formula');
+  formula('f-arith-seq', '等差数列求和', 'S_n = \\frac{n(a_1 + a_n)}{2}', '等差数列', 'dengcha shulie arithmetic sequence sum');
+  formula('f-geom-seq', '等比数列求和', 'S_n = \\frac{a_1(1-q^{n})}{1-q} \\quad (q \\ne 1)', '等比数列', 'dengbi shulie geometric sequence sum');
+  formula('f-comb-formula', '组合数公式', 'C_n^{k} = \\frac{n!}{k!(n-k)!}', '组合数', 'zuhe combination formula factorial');
+  formula('f-binomial-dist', '二项分布', 'P(X=k) = C_n^{k} p^{k} (1-p)^{n-k}', '二项分布', 'erxiang fenbu binomial distribution');
+  formula('f-poisson', '泊松分布', 'P(X=k) = \\frac{\\lambda^{k} e^{-\\lambda}}{k!}', '泊松', 'bosong poisson distribution');
+  formula('f-expect-var', '期望与方差', 'E(X) = \\sum_i x_i p_i, \\quad D(X) = E(X^{2}) - [E(X)]^{2}', '期望方差', 'qiwang fangcha expectation variance');
+  formula('f-log-base', '换底公式', '\\log_a b = \\frac{\\ln b}{\\ln a}', '换底', 'huandi logarithm change of base');
+  formula('f-amgm', '基本不等式', '\\frac{a+b}{2} \\ge \\sqrt{ab} \\quad (a, b \\ge 0)', '基本不等式', 'jiben budengshi am gm mean inequality');
+  formula('f-cauchy', '柯西不等式', '\\left(\\sum_i a_i b_i\\right)^{2} \\le \\left(\\sum_i a_i^{2}\\right)\\left(\\sum_i b_i^{2}\\right)', '柯西', 'kexi cauchy schwarz inequality');
+  formula('f-point-line', '点到直线距离', 'd = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^{2} + B^{2}}}', '点线距离', 'dian dao zhixian juli point line distance');
+  formula('f-circle', '圆的方程', '(x-a)^{2} + (y-b)^{2} = r^{2}', '圆方程', 'yuan fangcheng circle equation');
+  formula('f-ellipse', '椭圆方程', '\\frac{x^{2}}{a^{2}} + \\frac{y^{2}}{b^{2}} = 1', '椭圆', 'tuoyuan ellipse equation');
+  formula('f-hyperbola', '双曲线方程', '\\frac{x^{2}}{a^{2}} - \\frac{y^{2}}{b^{2}} = 1', '双曲线', 'shuangquxian hyperbola equation');
+  formula('f-parabola', '抛物线方程', 'y^{2} = 2px', '抛物线', 'paowuxian parabola equation');
+  formula('f-sphere', '球体积与表面积', 'V = \\frac{4}{3}\\pi r^{3}, \\quad S = 4\\pi r^{2}', '球', 'qiu tiji sphere volume surface area');
+  formula('f-parts', '分部积分', '\\int u \\,\\mathrm{d}v = uv - \\int v \\,\\mathrm{d}u', '分部积分', 'fenbu jifen integration by parts');
+  formula('f-lhopital', '洛必达法则', '\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f\'(x)}{g\'(x)}', '洛必达', 'luobida lhopital rule limit');
+  formula('f-exp-series', 'e^x 展开', 'e^{x} = \\sum_{n=0}^{\\infty} \\frac{x^{n}}{n!}', 'e^x展开', 'maclaurin exponential series');
+  formula('f-fourier', '傅里叶级数', 'f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left(a_n\\cos nx + b_n\\sin nx\\right)', '傅里叶', 'fuliye fourier series');
+  formula('f-demoivre', '棣莫弗公式', '(\\cos\\theta + i\\sin\\theta)^{n} = \\cos n\\theta + i\\sin n\\theta', '棣莫弗', 'dimofu de moivre complex');
+  formula('f-dot', '向量点积', '\\vec{a} \\cdot \\vec{b} = |\\vec{a}|\\,|\\vec{b}|\\cos\\theta', '点积', 'xiangliang dianji dot product vector');
+  formula('f-det2', '二阶行列式', '\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc', '行列式', 'hanglieshi determinant matrix');
+  formula('f-basel', '巴塞尔问题', '\\sum_{n=1}^{\\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}', '巴塞尔', 'basaier basel zeta');
+  formula('f-stirling', '斯特林公式', 'n! \\sim \\sqrt{2\\pi n}\\left(\\frac{n}{e}\\right)^{n}', '斯特林', 'siteling stirling factorial approximation');
+  formula('f-golden', '黄金比例', '\\varphi = \\frac{1 + \\sqrt{5}}{2} \\approx 1.618', '黄金比例', 'huangjin bili golden ratio');
 
   /* ---------- 物理公式 ---------- */
   physics('p-newton2', '牛顿第二定律', '\\vec{F} = m\\vec{a}', '牛顿二', 'niudun newton second law');
@@ -335,12 +362,13 @@ window.LATEX_DATA = (function () {
   physics('p-heisenberg', '不确定性原理', '\\Delta x \\, \\Delta p \\ge \\frac{\\hbar}{2}', '不确定性', 'buquedingxing heisenberg uncertainty');
   physics('p-lorentz-factor', '洛伦兹因子', '\\gamma = \\frac{1}{\\sqrt{1 - \\frac{v^{2}}{c^{2}}}}', '洛伦兹因子', 'luolunzi yinzi lorentz factor relativity');
   physics('p-time-dilation', '时间膨胀', '\\Delta t\' = \\gamma \\Delta t, \\quad L = \\frac{L_0}{\\gamma}', '时间膨胀', 'shijian pengzhang time dilation length contraction');
+  physics('p-emc2', '质能方程', 'E = mc^{2}', '质能', 'zhineng einstein energy');
 
   /* ---------- 常用（引用已有条目） ---------- */
   var commonIds = ['frac','dfrac','tfrac','sqrt','sup','sub','sum','int','lim','ops-infty','ops-approx',
     'ops-neq','ops-leq','ops-geq','ops-times','ops-cdot','ops-pm',
     'greek-alpha','greek-pi','greek-theta','arrow-to','set-in','set-subseteq',
-    'mathbbR','cases2','pmatrix2','aligned2','binom','comb-cr','abs','paren','underline',
+    'mathbbR','cases2','pmatrix2','aligned2','binom','comb-cr','abs','paren',
     'displaystyle','textstyle','limits','nolimits'];
 
   var categories = [
@@ -356,7 +384,7 @@ window.LATEX_DATA = (function () {
     { id: 'matrix', name: '矩阵方程组', wide: true },
     { id: 'font', name: '字体文本' },
     { id: 'physics', name: '物理公式', wide: true },
-    { id: 'formula', name: '完整公式', wide: true }
+    { id: 'formula', name: '数学公式', wide: true }
   ];
 
   /* 只出现在补全里、不上按钮的命令 */
@@ -376,8 +404,10 @@ window.LATEX_DATA = (function () {
     { cmd: 'end', name: '结束环境', glyph: 'env', insert: '\\end{$1}$0', keywords: 'end environment' }
   ];
 
+  /* 不含 split：它在真实 LaTeX 里只能嵌在 equation 等环境内，
+     单独复制成 $$...$$ 会报错，多行对齐用 aligned 代替。 */
   var environments = ['matrix','pmatrix','bmatrix','vmatrix','Bmatrix','cases',
-    'aligned','gathered','array','split'];
+    'aligned','gathered','array'];
 
   return {
     items: items,
