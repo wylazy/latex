@@ -786,6 +786,83 @@
         .catch(function () { toast('复制失败，请手动选中复制'); });
     });
   });
+  /* ---------- 导出 SVG / PNG ---------- */
+  /* 按当前行间/行内模式重新渲染一份干净的 SVG（不带行内示例文字），
+     尺寸跟随预览缩放；PNG 以 3 倍尺寸绘制保证清晰，透明背景、黑色公式。 */
+  document.querySelectorAll('[data-export]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      exportFormula(btn.getAttribute('data-export'));
+    });
+  });
+  function exportFormula(kind) {
+    var tex = editor.value.trim();
+    if (!tex) { toast('先输入公式'); return; }
+    if (!window.MathJax || !MathJax.tex2svgPromise) { toast('渲染引擎加载中…'); return; }
+    var renderTex = state.display ? toDisplayTex(tex) : '\\textstyle ' + toInlineTex(tex);
+    MathJax.tex2svgPromise(renderTex, { display: state.display }).then(function (node) {
+      var svg = node.querySelector('svg');
+      if (!svg) throw new Error('no svg');
+      var clone = svg.cloneNode(true);
+      var widthEx = parseFloat(clone.getAttribute('width')) || 10;
+      var heightEx = parseFloat(clone.getAttribute('height')) || 3;
+      var pxPerEx = 20 * state.zoom / 100;
+      var widthPx = Math.max(1, Math.round(widthEx * pxPerEx));
+      var heightPx = Math.max(1, Math.round(heightEx * pxPerEx));
+      /* 扩大 viewBox 留边距，避免斜体字形边缘被裁掉 */
+      var vb = (clone.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+      if (vb.length === 4 && vb.every(isFinite)) {
+        var pad = Math.max(40, vb[3] * 0.06);
+        clone.setAttribute('viewBox',
+          (vb[0] - pad) + ' ' + (vb[1] - pad) + ' ' + (vb[2] + pad * 2) + ' ' + (vb[3] + pad * 2));
+        widthPx = Math.round(widthPx * (vb[2] + pad * 2) / vb[2]);
+        heightPx = Math.round(heightPx * (vb[3] + pad * 2) / vb[3]);
+      }
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', widthPx);
+      clone.setAttribute('height', heightPx);
+      clone.removeAttribute('style');
+      clone.removeAttribute('role');
+      clone.removeAttribute('focusable');
+      clone.setAttribute('color', '#000000');
+      var svgText = new XMLSerializer().serializeToString(clone);
+      if (kind === 'svg') {
+        downloadBlob(new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }), 'formula.svg');
+        toast('已导出 SVG');
+        return;
+      }
+      var scale = 3;
+      var img = new Image();
+      var url = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }));
+      img.onload = function () {
+        var canvas = document.createElement('canvas');
+        canvas.width = widthPx * scale;
+        canvas.height = heightPx * scale;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (blob) {
+          if (!blob) { toast('导出 PNG 失败'); return; }
+          downloadBlob(blob, 'formula.png');
+          toast('已导出 PNG');
+        }, 'image/png');
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        toast('导出 PNG 失败');
+      };
+      img.src = url;
+    }).catch(function () { toast('公式语法有误，无法导出'); });
+  }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text);
