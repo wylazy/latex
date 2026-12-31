@@ -46,7 +46,8 @@ window.LATEX_DATA = (function () {
   struct('structure', 'underline', '下划线', '\\underline{$1}$0', '\\underline{x}', 'x̲', 'underline', 'first', 40);
   struct('structure', 'hat', '帽子', '\\hat{$1}$0', '\\hat{x}', 'x̂', 'hat', 'first', 55);
   struct('structure', 'widehat', '宽帽子', '\\widehat{$1}$0', '\\widehat{ABC}', 'ABĈ', 'widehat', 'first', 30);
-  struct('structure', 'vec', '向量', '\\vec{$1}$0', '\\vec{v}', 'v⃗', 'xiangliang vector vec', 'first', 60);
+  struct('structure', 'vec', '向量', '\\vec{$1}$0', '\\vec{F}', 'F⃗', 'xiangliang vector vec jiantou arrow shangfangjiantou', 'first', 60);
+  struct('structure', 'overrightarrow', '长向量箭头', '\\overrightarrow{$1}$0', '\\overrightarrow{AB}', 'AB⃗', 'overrightarrow jiantou arrow xiangliang', 'first', 35);
   struct('structure', 'bar', '横杠', '\\bar{$1}$0', '\\bar{x}', 'x̄', 'bar mean', 'first', 55);
   struct('structure', 'dot', '一点', '\\dot{$1}$0', '\\dot{x}', 'ẋ', 'dot derivative', 'first', 45);
   struct('structure', 'ddot', '两点', '\\ddot{$1}$0', '\\ddot{x}', 'ẍ', 'ddot', 'first', 40);
@@ -95,7 +96,10 @@ window.LATEX_DATA = (function () {
     ['star','⋆','星','star'],['circ','∘','复合','circ compose'],
     ['bullet','•','圆点','bullet'],['oplus','⊕','直和','oplus'],
     ['otimes','⊗','张量积','otimes tensor'],['leq','≤','小于等于','xiaoyu dengyu less equal'],
-    ['geq','≥','大于等于','dayu dengyu greater equal'],['neq','≠','不等于','budengyu not equal'],
+    ['geq','≥','大于等于','dayu dengyu greater equal'],
+    ['leqslant','⩽','小于等于（斜）','xiaoyu dengyu leqslant less equal slant'],
+    ['geqslant','⩾','大于等于（斜）','dayu dengyu geqslant greater equal slant'],
+    ['neq','≠','不等于','budengyu not equal'],
     ['approx','≈','约等于','yuedengyu approximately'],['equiv','≡','恒等于','hengdengyu identical'],
     ['sim','∼','相似','xiangsi similar'],['simeq','≃','同构','simeq'],
     ['cong','≅','全等','quandeng congruent'],['propto','∝','正比于','zhengbi proportional'],
@@ -168,8 +172,8 @@ window.LATEX_DATA = (function () {
   struct('calculus', 'fsecond', '二阶导', "$1''$0", "f''(x)", "f″", 'erjie dao second derivative', 'none', 50);
   struct('calculus', 'diff', '微分', '\\mathrm{d}$1$0', '\\mathrm{d}x', 'dx', 'weifen differential', 'none', 55);
   struct('calculus', 'grad', '梯度', '\\nabla $1$0', '\\nabla f', '∇f', 'tidu gradient nabla', 'none', 50);
-  struct('calculus', 'divergence', '散度', '\\nabla \\cdot $1$0', '\\nabla \\cdot \\vec{F}', '∇·F', 'sandu divergence', 'none', 40);
-  struct('calculus', 'curl', '旋度', '\\nabla \\times $1$0', '\\nabla \\times \\vec{F}', '∇×F', 'xuandu curl', 'none', 40);
+  struct('calculus', 'divergence', '散度', '\\nabla \\cdot \\vec{$1}$0', '\\nabla \\cdot \\vec{F}', '∇·F', 'sandu divergence', 'none', 40);
+  struct('calculus', 'curl', '旋度', '\\nabla \\times \\vec{$1}$0', '\\nabla \\times \\vec{F}', '∇×F', 'xuandu curl', 'none', 40);
   struct('calculus', 'laplacian', '拉普拉斯', '\\nabla^{2} $1$0', '\\nabla^{2} u', '∇²u', 'laplacian', 'none', 35);
 
   /* ---------- 集合与逻辑 ---------- */
