@@ -64,8 +64,8 @@ window.LATEX_DATA = (function () {
   struct('structure', 'ceil', '向上取整', '\\left\\lceil $1\\right\\rceil$0', '\\left\\lceil x\\right\\rceil', '⌈x⌉', 'ceil quzheng', 'first', 45);
   struct('structure', 'anglebracket', '尖括号', '\\left\\langle $1\\right\\rangle$0', '\\left\\langle x,y\\right\\rangle', '⟨ ⟩', 'langle rangle inner product', 'first', 50);
   struct('structure', 'binom', '组合数', '\\binom{$1}{$2}$0', '\\binom{n}{k}', 'C(n,k)', 'zuhe binom combination', 'first', 65);
-  struct('structure', 'comb-cr', '组合 C_r^n', 'C_{$1}^{$2}$0', 'C_{r}^{n}', 'Cᵣⁿ', 'zuhe combination C', 'none', 60);
-  struct('structure', 'perm-pr', '排列 P_r^n', 'P_{$1}^{$2}$0', 'P_{r}^{n}', 'Pᵣⁿ', 'pailie permutation P', 'none', 50);
+  struct('structure', 'comb-cr', '组合 C_n^m', 'C_{$1}^{$2}$0', 'C_{n}^{m}', 'Cₙᵐ', 'zuhe combination C', 'none', 60);
+  struct('structure', 'perm-pr', '排列 P_n^m', 'P_{$1}^{$2}$0', 'P_{n}^{m}', 'Pₙᵐ', 'pailie permutation P', 'none', 50);
   struct('structure', 'boxed', '框选', '\\boxed{$1}$0', '\\boxed{x}', '▣', 'boxed', 'first', 25);
 
   /* ---------- 希腊字母 ---------- */
