@@ -123,8 +123,13 @@ window.LATEX_DATA = (function () {
     'sinh','cosh','tanh','log','ln','lg','exp','max','min','sup','inf',
     'arg','det','dim','ker','gcd','deg','Pr'];
   funcs.forEach(function (f) {
+    if (f === 'log') {
+      struct('function', 'fn-log', 'log', '\\log_{$1}{$2}$0', '\\log_{a}{b}', 'log',
+        'hanshu function log duishu', 'none', 70);
+      return;
+    }
     sym('function', 'fn-' + f, f, f, f, 'hanshu function ' + f,
-      ['sin','cos','tan','log','ln','max','min'].indexOf(f) >= 0 ? 70 : 25);
+      ['sin','cos','tan','ln','max','min'].indexOf(f) >= 0 ? 70 : 25);
   });
   /* \lcm 不是 LaTeX/MathJax 内置命令，模板插入可移植的 \operatorname{lcm}；
      编辑器预览另外定义了 \lcm 宏，手写 \lcm 也能渲染，复制时展开。 */
