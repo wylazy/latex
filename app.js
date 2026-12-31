@@ -359,13 +359,16 @@
     var start = comp.rangeStart, end = comp.rangeEnd, kind = comp.kind, envKind = comp.envKind;
     closeCompletion();
     if (kind === 'env') {
+      /* 光标后若已有 }（\end 片段自带的，或手动输入 { 时自动配对的），
+         一并替换掉，否则补全插入的 } 会让它变成 }} 直接报错 */
+      var replaceEnd = editor.value[end] === '}' ? end + 1 : end;
       if (envKind === 'begin') {
         /* array 必须带列格式参数，否则第一个字符会被当成参数吃掉 */
         var text = c.env === 'array'
           ? c.env + '}{cc}\n$1\n\\end{' + c.env + '}$0'
           : c.env + '}\n$1\n\\end{' + c.env + '}$0';
         var parsed = parseSnippet({ insert: text, wrap: 'none' }, '', '');
-        replaceRange(start, end, parsed.text);
+        replaceRange(start, replaceEnd, parsed.text);
         state.placeholders = parsed.placeholders.map(function (p) {
           return { pos: start + p.offset, len: 0 };
         });
@@ -374,7 +377,7 @@
         state.lastJumpPos = cursor;
         afterEdit();
       } else {
-        replaceRange(start, end, c.env + '}');
+        replaceRange(start, replaceEnd, c.env + '}');
         var pos = start + c.env.length + 1;
         editor.setSelectionRange(pos, pos);
         afterEdit();

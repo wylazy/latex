@@ -270,10 +270,10 @@ window.LATEX_DATA = (function () {
   struct('font', 'mathfrak', '哥特体', '\\mathfrak{$1}$0', '\\mathfrak{g}', '𝔤', 'mathfrak fraktur', 'first', 20);
   struct('font', 'text', '文本', '\\text{$1}$0', '\\text{if } x>0', 'text', 'wenben text', 'first', 65);
   struct('font', 'operatorname', '算子名', '\\operatorname{$1}$0', '\\operatorname{rank}', 'rank', 'suanzi operatorname', 'first', 40);
-  struct('font', 'displaystyle', '行间样式', '\\displaystyle $1$0', '\\displaystyle \\sum_{i=1}^{n}', '∑', 'displaystyle hangjian', 'none', 35);
-  struct('font', 'textstyle', '行内样式', '\\textstyle $1$0', '\\textstyle \\sum_{i=1}^{n}', '∑', 'textstyle hangnei', 'none', 35);
-  struct('font', 'scriptstyle', '角标样式', '\\scriptstyle $1$0', '\\scriptstyle \\sum_{i=1}^{n}', '∑', 'scriptstyle jiaobiao', 'none', 15);
-  struct('font', 'scriptscriptstyle', '小角标样式', '\\scriptscriptstyle $1$0', '\\scriptscriptstyle \\sum_{i=1}^{n}', '∑', 'scriptscriptstyle', 'none', 10);
+  struct('font', 'displaystyle', '行间样式', '\\displaystyle \\sum_{$1}^{$2} $3$0', '\\displaystyle \\sum_{i=1}^{n}', '∑', 'displaystyle hangjian', 'none', 35);
+  struct('font', 'textstyle', '行内样式', '\\textstyle \\sum_{$1}^{$2} $3$0', '\\textstyle \\sum_{i=1}^{n}', '∑', 'textstyle hangnei', 'none', 35);
+  struct('font', 'scriptstyle', '角标样式', '\\scriptstyle \\sum_{$1}^{$2} $3$0', '\\scriptstyle \\sum_{i=1}^{n}', '∑', 'scriptstyle jiaobiao', 'none', 15);
+  struct('font', 'scriptscriptstyle', '小角标样式', '\\scriptscriptstyle \\sum_{$1}^{$2} $3$0', '\\scriptscriptstyle \\sum_{i=1}^{n}', '∑', 'scriptscriptstyle', 'none', 10);
   struct('font', 'limits', '上下限正上下', '\\limits$0', '\\sum\\limits_{i=1}^{n}', '∑', 'limits shangxiaxian', 'before', 40);
   struct('font', 'nolimits', '上下限侧边', '\\nolimits$0', '\\sum\\nolimits_{i=1}^{n}', '∑', 'nolimits shangxiaxian cebian', 'before', 35);
   struct('font', 'quad', '宽空格', '\\quad$0', 'a \\quad b', '␣␣', 'kongge quad space', 'none', 40);
