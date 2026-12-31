@@ -161,15 +161,15 @@ window.LATEX_DATA = (function () {
   struct('calculus', 'prod', '连乘', '\\prod_{$1}^{$2} $3$0', '\\prod_{i=1}^{n} a_i', '∏', 'liancheng product prod', 'none', 65);
   struct('calculus', 'coprod', '余积', '\\coprod_{$1}^{$2} $3$0', '\\coprod_{i=1}^{n} A_i', '∐', 'coprod', 'none', 20);
   struct('calculus', 'bigcup', '大并集', '\\bigcup_{$1}^{$2} $3$0', '\\bigcup_{i=1}^{n} A_i', '⋃', 'bigcup union', 'none', 40);
-  struct('calculus', 'textstyle-bigcup', '行内大并集', '{\\textstyle \\bigcup_{$1}^{$2}}$0', '{\\textstyle \\bigcup_{i=1}^{n}} A_i', '⋃', 'textstyle bigcup hangnei bingji', 'none', 35);
-  struct('calculus', 'textstyle-bigcap', '行内大交集', '{\\textstyle \\bigcap_{$1}^{$2}}$0', '{\\textstyle \\bigcap_{i=1}^{n}} A_i', '⋂', 'textstyle bigcap hangnei jiaoji', 'none', 30);
+  struct('calculus', 'textstyle-bigcup', '行内大并集', '{\\textstyle \\bigcup_{$1}^{$2}} $3$0', '{\\textstyle \\bigcup_{i=1}^{n}} A_i', '⋃', 'textstyle bigcup hangnei bingji', 'none', 35);
+  struct('calculus', 'textstyle-bigcap', '行内大交集', '{\\textstyle \\bigcap_{$1}^{$2}} $3$0', '{\\textstyle \\bigcap_{i=1}^{n}} A_i', '⋂', 'textstyle bigcap hangnei jiaoji', 'none', 30);
   struct('calculus', 'bigcap', '大交集', '\\bigcap_{$1}^{$2} $3$0', '\\bigcap_{i=1}^{n} A_i', '⋂', 'bigcap intersection', 'none', 40);
   struct('calculus', 'deriv', '导数', '\\frac{\\mathrm{d}$1}{\\mathrm{d}$2}$0',
     '\\frac{\\mathrm{d}y}{\\mathrm{d}x}', 'dy/dx', 'daoshu derivative', 'none', 80);
   struct('calculus', 'pderiv', '偏导数', '\\frac{\\partial $1}{\\partial $2}$0',
     '\\frac{\\partial f}{\\partial x}', '∂f/∂x', 'piandaoshu partial derivative', 'none', 80);
-  struct('calculus', 'fprime', '一阶导', "$1'$0", "f'(x)", "f′", 'daoshu prime derivative', 'none', 60);
-  struct('calculus', 'fsecond', '二阶导', "$1''$0", "f''(x)", "f″", 'erjie dao second derivative', 'none', 50);
+  struct('calculus', 'fprime', '一阶导', "$1'$0", "f'", "f′", 'daoshu prime derivative', 'none', 60);
+  struct('calculus', 'fsecond', '二阶导', "$1''$0", "f''", "f″", 'erjie dao second derivative', 'none', 50);
   struct('calculus', 'diff', '微分', '\\mathrm{d}$1$0', '\\mathrm{d}x', 'dx', 'weifen differential', 'none', 55);
   struct('calculus', 'grad', '梯度', '\\nabla $1$0', '\\nabla f', '∇f', 'tidu gradient nabla', 'none', 50);
   struct('calculus', 'divergence', '散度', '\\nabla \\cdot \\vec{$1}$0', '\\nabla \\cdot \\vec{F}', '∇·F', 'sandu divergence', 'none', 40);
@@ -273,16 +273,16 @@ window.LATEX_DATA = (function () {
   struct('font', 'mathcal', '花体', '\\mathcal{$1}$0', '\\mathcal{F}', 'ℱ', 'huati mathcal calligraphic', 'first', 50);
   struct('font', 'mathbf', '粗体', '\\mathbf{$1}$0', '\\mathbf{x}', '𝐱', 'cuti mathbf bold', 'first', 55);
   struct('font', 'mathit', '斜体', '\\mathit{$1}$0', '\\mathit{x}', '𝑥', 'xieti mathit italic', 'first', 30);
-  struct('font', 'mathrm', '正体', '\\mathrm{$1}$0', '\\mathrm{d}x', 'dx', 'zhengti mathrm roman', 'first', 55);
+  struct('font', 'mathrm', '正体', '\\mathrm{$1}$0', '\\mathrm{d}', 'dx', 'zhengti mathrm roman', 'first', 55);
   struct('font', 'mathsf', '无衬线', '\\mathsf{$1}$0', '\\mathsf{x}', '𝗑', 'mathsf sans', 'first', 20);
   struct('font', 'mathtt', '打字机体', '\\mathtt{$1}$0', '\\mathtt{x}', '𝚡', 'mathtt typewriter', 'first', 15);
   struct('font', 'mathfrak', '哥特体', '\\mathfrak{$1}$0', '\\mathfrak{g}', '𝔤', 'mathfrak fraktur', 'first', 20);
-  struct('font', 'text', '文本', '\\text{$1}$0', '\\text{if } x>0', 'text', 'wenben text', 'first', 65);
+  struct('font', 'text', '文本', '\\text{$1}$0', '\\text{text}', 'text', 'wenben text', 'first', 65);
   struct('font', 'operatorname', '算子名', '\\operatorname{$1}$0', '\\operatorname{rank}', 'rank', 'suanzi operatorname', 'first', 40);
-  struct('font', 'displaystyle', '行间样式', '\\displaystyle \\sum_{$1}^{$2} $3$0', '\\displaystyle \\sum_{i=1}^{n}', '∑', 'displaystyle hangjian', 'none', 35);
-  struct('font', 'textstyle', '行内样式', '\\textstyle \\sum_{$1}^{$2} $3$0', '\\textstyle \\sum_{i=1}^{n}', '∑', 'textstyle hangnei', 'none', 35);
-  struct('font', 'scriptstyle', '角标样式', '\\scriptstyle \\sum_{$1}^{$2} $3$0', '\\scriptstyle \\sum_{i=1}^{n}', '∑', 'scriptstyle jiaobiao', 'none', 15);
-  struct('font', 'scriptscriptstyle', '小角标样式', '\\scriptscriptstyle \\sum_{$1}^{$2} $3$0', '\\scriptscriptstyle \\sum_{i=1}^{n}', '∑', 'scriptscriptstyle', 'none', 10);
+  struct('font', 'displaystyle', '行间样式', '\\displaystyle \\sum_{$1}^{$2} $3$0', '\\displaystyle \\sum_{i=1}^{n} a_i', '∑', 'displaystyle hangjian', 'none', 35);
+  struct('font', 'textstyle', '行内样式', '\\textstyle \\sum_{$1}^{$2} $3$0', '\\textstyle \\sum_{i=1}^{n} a_i', '∑', 'textstyle hangnei', 'none', 35);
+  struct('font', 'scriptstyle', '角标样式', '\\scriptstyle \\sum_{$1}^{$2} $3$0', '\\scriptstyle \\sum_{i=1}^{n} a_i', '∑', 'scriptstyle jiaobiao', 'none', 15);
+  struct('font', 'scriptscriptstyle', '小角标样式', '\\scriptscriptstyle \\sum_{$1}^{$2} $3$0', '\\scriptscriptstyle \\sum_{i=1}^{n} a_i', '∑', 'scriptscriptstyle', 'none', 10);
   struct('font', 'limits', '上下限正上下', '\\limits$0', '\\sum\\limits_{i=1}^{n}', '∑', 'limits shangxiaxian', 'before', 40);
   struct('font', 'nolimits', '上下限侧边', '\\nolimits$0', '\\sum\\nolimits_{i=1}^{n}', '∑', 'nolimits shangxiaxian cebian', 'before', 35);
   struct('font', 'quad', '宽空格', '\\quad$0', 'a \\quad b', '␣␣', 'kongge quad space', 'none', 40);
