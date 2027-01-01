@@ -44,6 +44,7 @@ window.LATEX_DATA = (function () {
   struct('structure', 'subsup', '上下标', '_{$1}^{$2}$0', 'x_{i}^{2}', 'xᵢ²', 'subscript superscript', 'before', 70);
   struct('structure', 'overline', '上划线', '\\overline{$1}$0', '\\overline{AB}', 'AB̅', 'overline', 'first', 50);
   struct('structure', 'underline', '下划线', '\\underline{$1}$0', '\\underline{x}', 'x̲', 'underline', 'first', 40);
+  struct('structure', 'not', '否定斜杠', '\\not$1$0', '\\not=', '≠', 'not fouding xiegang negation', 'first', 35);
   struct('structure', 'hat', '帽子', '\\hat{$1}$0', '\\hat{x}', 'x̂', 'hat', 'first', 55);
   struct('structure', 'widehat', '宽帽子', '\\widehat{$1}$0', '\\widehat{ABC}', 'ABĈ', 'widehat', 'first', 30);
   struct('structure', 'vec', '向量', '\\vec{$1}$0', '\\vec{F}', 'F⃗', 'xiangliang vector vec jiantou arrow shangfangjiantou', 'first', 60);
